@@ -77,7 +77,9 @@ export function implementPrompt(feature: Feature): string {
 
   return [
     "You are the implementer in an orchestrated pair-programming loop.",
-    "The analyst is ChatGPT via the Codex CLI. Follow the spec. Do not expand scope.",
+    feature.analyst.adapter === "chatgpt"
+      ? "The analyst is ChatGPT, talking to you through the ai-bridge MCP connector. Follow the spec. Do not expand scope."
+      : "The analyst is ChatGPT via the Codex CLI. Follow the spec. Do not expand scope.",
     "If something is ambiguous, ask the analyst (to=analyst) or a human (to=human) in the JSON block.",
     "Do not ask questions in free-form chat only — always include them in the JSON block.",
     "",

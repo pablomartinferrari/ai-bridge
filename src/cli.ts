@@ -2,6 +2,7 @@ import { Command } from "commander";
 import { resolve } from "node:path";
 import { createAdapters } from "./adapters/registry.js";
 import { formatDoctor, runDoctor } from "./doctor.js";
+import { registerServeCommands } from "./mcp/cli.js";
 import { SilentHumanPrompter, StdioHumanPrompter } from "./human.js";
 import { Orchestrator } from "./orchestrator.js";
 import { spawnRunner, type ProcessRunner } from "./process.js";
@@ -25,9 +26,9 @@ export function createProgram(io: CliIo): Command {
   program
     .name("ai-bridge")
     .description(
-      "Orchestrate Codex CLI (ChatGPT analyst) and Copilot CLI (implementer) through a resumable feature conversation.",
+      "Orchestrate ChatGPT (Codex CLI or chatgpt.com MCP) and Copilot CLI through a resumable feature conversation.",
     )
-    .version("0.1.0");
+    .version("0.2.0");
 
   const addCommon = (cmd: Command): Command =>
     cmd
@@ -170,6 +171,8 @@ export function createProgram(io: CliIo): Command {
       io.log(formatDoctor(checks));
       if (checks.some((check) => !check.ok)) process.exitCode = 1;
     });
+
+  registerServeCommands(program, io);
 
   return program;
 }

@@ -32,6 +32,8 @@ describe("CLI", () => {
     expect(text).toContain("resume");
     expect(text).toContain("answer");
     expect(text).toContain("doctor");
+    expect(text).toContain("serve");
+    expect(text).toContain("config");
   });
 
   it("runs an end-to-end feature through the CLI with mocked CLIs", async () => {

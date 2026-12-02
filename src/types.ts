@@ -64,6 +64,12 @@ export interface Turn {
   exitCode?: number | null;
 }
 
+export interface FeatureJob {
+  state: "idle" | "running";
+  startedAt?: string;
+  finishedAt?: string;
+}
+
 export interface Feature {
   id: string;
   title: string;
@@ -74,6 +80,7 @@ export interface Feature {
   round: number;
   maxRounds: number;
   workspace: string;
+  projectId?: string;
   analyst: AgentSession;
   implementer: AgentSession;
   spec?: Spec;
@@ -82,6 +89,7 @@ export interface Feature {
   questions: Question[];
   turns: Turn[];
   error?: string;
+  job?: FeatureJob;
 }
 
 export interface WorkspaceSnapshot {
