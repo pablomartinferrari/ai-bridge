@@ -1,0 +1,41 @@
+{
+  "name": "ai-bridge",
+  "version": "0.1.0",
+  "description": "Orchestrate ChatGPT Codex CLI (analyst) and GitHub Copilot CLI (implementer) in a resumable feature conversation.",
+  "type": "module",
+  "bin": {
+    "ai-bridge": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "codex",
+    "copilot",
+    "orchestrator",
+    "cli",
+    "chatgpt"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
