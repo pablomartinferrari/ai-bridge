@@ -17,6 +17,8 @@ ChatGPT (chatgpt.com)  --HTTPS tunnel-->  ai-bridge serve (this PC)
 
 Adapters are pluggable. Codex and Copilot ship today; a Cursor implementer stub is in the tree for later.
 
+How the three layers fit together (ChatGPT → tunnel → local server + Copilot), the feature workflow, and what is **not** shared: **[ARCHITECTURE.md](ARCHITECTURE.md)**.
+
 ## Commands
 
 | Command | What it does |
@@ -97,7 +99,7 @@ ai-bridge doctor
 
 ## ChatGPT custom connector (`ai-bridge serve`)
 
-ChatGPT itself is the analyst. Copilot CLI stays on your machine and does the edits. Tools return immediately; Copilot runs as a background job and ChatGPT polls `get_feature_status`.
+ChatGPT itself is the analyst. Copilot CLI stays on your machine and does the edits. Layers, sequence, and privacy boundaries: [ARCHITECTURE.md](ARCHITECTURE.md). Tools return immediately; Copilot runs as a background job and ChatGPT polls `get_feature_status`.
 
 Verified against current OpenAI docs for custom MCP servers (Developer mode / Apps SDK):
 
@@ -419,6 +421,8 @@ ai-bridge run "…" --implementer cursor   # throws until the stub is filled in
 ## Project layout
 
 ```
+ARCHITECTURE.md         system map (layers, workflow, mermaid)
+README.md               setup and commands
 src/
   index.ts              CLI entry
   cli.ts                commander commands
